@@ -21,6 +21,12 @@ class ToyAgentExecutor : AgentExecutor {
             "TOY_HELLO_NODE",
             mapOf("outputType" to "GRAPH_NODE_STREAMING")
         )
+        taskUpdater.addArtifact(
+            listOf(TextPart("我是自定义的内容")),
+            "2",
+            "TOY_HELLO_NODE",
+            mapOf("outputType" to "GRAPH_NODE_STREAMING")
+        )
         taskUpdater.complete()
     }
 

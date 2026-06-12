@@ -22,6 +22,8 @@ dependencies {
     implementation("com.fasterxml.jackson.module:jackson-module-kotlin")
     implementation("org.jetbrains.kotlin:kotlin-reflect")
     implementation("org.postgresql:postgresql")
+    // 热重载：代码修改后自动重启，无需手动停止再启动
+    developmentOnly("org.springframework.boot:spring-boot-devtools")
 }
 kotlin {
     jvmToolchain(21)

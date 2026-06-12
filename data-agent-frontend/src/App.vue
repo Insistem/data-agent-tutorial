@@ -12,9 +12,9 @@ import { api } from '@/utils/api-instance.ts'
 // 相当于 Agent 执行过程中的一个中间输出单元
 interface ToyStep {
   id: string
-  name: string     // 节点名称，后端用来标识是哪个 Agent 节点，如 'TOY_HELLO_NODE'
-  content: string  // 节点输出的文本内容（流式追加）
-  status: 'pending' | 'success'  // pending=还在流式输出中，success=已完成
+  name: string // 节点名称，后端用来标识是哪个 Agent 节点，如 'TOY_HELLO_NODE'
+  content: string // 节点输出的文本内容（流式追加）
+  status: 'pending' | 'success' // pending=还在流式输出中，success=已完成
 }
 
 // A2A 客户端工厂，用于根据 AgentCard 创建对应的客户端实例
@@ -60,14 +60,14 @@ const handleSend = async () => {
       const textPart = artifact.parts.find((p) => p.kind === 'text')
       if (textPart) {
         currentStep.name = artifact.name
-        currentStep.content += textPart.text  // 追加文本（流式效果的核心：+=）
-        currentStep.status = 'pending'         // 还没结束，保持 pending 状态
+        currentStep.content += textPart.text // 追加文本（流式效果的核心：+=）
+        currentStep.status = 'pending' // 还没结束，保持 pending 状态
       }
     }
 
     // status-update + completed：后端调用了 taskUpdater.complete()，任务全部完成
     if (event.kind === 'status-update' && event.status.state === 'completed') {
-      currentStep.status = 'success'  // 更新为成功状态，界面显示完成
+      currentStep.status = 'success' // 更新为成功状态，界面显示完成
     }
   }
 }

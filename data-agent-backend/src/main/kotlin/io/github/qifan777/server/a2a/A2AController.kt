@@ -36,6 +36,7 @@ private val log = KotlinLogging.logger {}
 @RestController
 class A2AController(
     private val request: HttpServletRequest,
+//    这里的意思是：我需要一个JSONRPCHandler类型的对象。Spring 自动把上面创建好的实例塞进来
     private val jsonRpcHandler: JSONRPCHandler,
 ) {
     companion object {

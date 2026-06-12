@@ -80,7 +80,7 @@ open class A2AConfiguration {
 
     @Bean
     open fun jsonRpcHandler(
-        agentCard: AgentCard,
+        agentCard: AgentCard, // 这里使用到了AgentCard，会全局找这个类的对象实例
         agentExecutor: AgentExecutor,
         taskStore: TaskStore,
         queueManager: QueueManager,
